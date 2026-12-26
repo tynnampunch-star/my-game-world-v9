@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <title>สร้างห้อง C.S. Files | MY GAME WORLD</title>
+  <link rel="stylesheet" href="create-room.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="../index.html" aria-label="กลับ MY GAME WORLD">
+        <span class="brand-mark">C.S.</span><span class="brand-name">FILES</span>
+        <span class="brand-divider"></span><span class="brand-platform">MY GAME WORLD</span>
+      </a>
+      <a class="back-link" href="../index.html">← กลับ MY GAME WORLD</a>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span></span> CASE ROOM SETUP</div>
+        <h1>สร้างห้อง <em>C.S. FILES</em></h1>
+        <p>เตรียมห้องสำหรับการสืบคดี ก่อนเริ่มเล่นกับเพื่อน</p>
+      </section>
+
+      <div class="setup-layout">
+        <section class="setup-main panel">
+          <div class="panel-heading">
+            <div>
+              <span class="step-label">STEP 01</span>
+              <h2>เครื่องกลาง</h2>
+              <p>เครื่องกลางเป็นผู้สร้างห้องและควบคุมเกม ไม่ใช่ผู้เล่น</p>
+            </div>
+            <div class="heading-icon" aria-hidden="true">▣</div>
+          </div>
+
+          <div class="machine-card" aria-label="เครื่องกลางเป็นผู้สร้างห้อง ไม่ใช่ผู้เล่น">
+            <div class="machine-symbol" aria-hidden="true">▣</div>
+            <div class="machine-copy">
+              <span class="machine-kicker">CENTRAL MACHINE</span>
+              <strong>เครื่องกลาง</strong>
+              <small>ผู้สร้างห้อง · ผู้ควบคุมคดี · ไม่นับเป็นผู้เล่น</small>
+            </div>
+            <span class="machine-status"><i></i> ผู้สร้างห้อง</span>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div class="panel-heading player-heading">
+            <div>
+              <span class="step-label">STEP 02</span>
+              <h2>ที่นั่งผู้เล่น</h2>
+              <p>ผู้เล่นทั้งหมด 5 คน โดยทุกคนจะได้รับการสุ่มบทบาท</p>
+            </div>
+            <div class="count-chip"><strong>5</strong><span>คน</span></div>
+          </div>
+
+          <div class="seat-grid" id="seatGrid" aria-label="ที่นั่งผู้เล่น 5 คน" aria-live="polite"></div>
+          <div class="capacity-note"><span class="note-icon">ⓘ</span><span id="capacityText">ห้องรองรับผู้เล่น 5 คน เครื่องกลางไม่นับเป็นผู้เล่น และไม่มีการกำหนดบทบาทจากเครื่องกลาง</span></div>
+          <div class="room-action-row">
+            <button id="addBotButton" class="secondary-action-button" type="button" disabled>＋ เพิ่มบอท</button>
+            <a class="secondary-action-button join-action-button" href="join-room.html">↗ เข้าร่วมห้อง</a>
+          </div>
+          <p id="botMessage" class="bot-message" role="status" aria-live="polite">สร้างห้องก่อน แล้วจึงเพิ่มบอทเพื่อทดสอบจำนวนผู้เล่นได้</p>
+          <section id="onlineLobbyPanel" class="online-lobby-panel" hidden aria-live="polite">
+            <div class="online-lobby-heading">
+              <div><span class="step-label">LIVE LOBBY</span><h3>ห้องรอออนไลน์</h3></div>
+              <span id="connectionStatus" class="connection-pill is-connecting"><i></i> กำลังเชื่อมต่อ</span>
+            </div>
+            <p id="onlineLobbyStatus" class="online-lobby-status">กำลังโหลดรายชื่อผู้เล่น…</p>
+            <button id="markReadyButton" class="ready-room-button" type="button" disabled>รอผู้เล่นครบ 5 คน</button>
+            <button id="startGameButton" class="start-game-button" type="button" hidden>เริ่มเกมและสุ่มบทบาท <span>→</span></button>
+            <small class="lobby-footnote">เริ่มเกมได้เมื่อมีผู้เล่นจริงครบ 5 คน · บอทใช้ทดสอบที่นั่งเท่านั้น</small>
+          </section>
+
+          <div class="section-divider"></div>
+
+          <div class="panel-heading room-summary-heading">
+            <div>
+              <span class="step-label">STEP 03</span>
+              <h2>การสุ่มบทบาทและตรวจสอบห้อง</h2>
+              <p>เมื่อเริ่มเกม ระบบจะสุ่มบทบาทให้ผู้เล่นทั้ง 5 คน รวมถึงนักนิติวิทยาศาสตร์</p>
+            </div>
+          </div>
+          <div class="summary-list">
+            <div><span>เกม</span><strong>C.S. Files</strong></div>
+            <div><span>ผู้สร้างห้อง</span><strong>เครื่องกลาง (ไม่ใช่ผู้เล่น)</strong></div>
+            <div><span>จำนวนผู้เล่น</span><strong>5 คน</strong></div>
+            <div><span>การกำหนดบทบาท</span><strong>สุ่มให้ผู้เล่นทุกคน</strong></div>
+            <div><span>สถานะห้อง</span><strong id="roomStatusSummary" class="pending-text">ยังไม่ได้สร้างห้อง</strong></div>
+          </div>
+
+          <button id="reviewButton" class="primary-button" type="button">สร้างห้อง <span>→</span></button>
+          <p id="formMessage" class="form-message" role="status" aria-live="polite">เครื่องกลางจะสร้างห้องออนไลน์และรหัส 6 หลัก เมื่อกดปุ่มสร้างห้อง</p>
+        </section>
+
+        <aside class="setup-side">
+          <section class="side-card case-card">
+            <div class="case-stamp">CASE FILE</div>
+            <div class="case-logo">C.S.<br>FILES</div>
+            <div class="case-line"></div>
+            <div class="case-meta"><span>CASE ROOM</span><strong>NEW CASE</strong></div>
+          </section>
+          <section class="side-card info-card">
+            <span class="side-kicker">ROOM INFORMATION</span>
+            <h3>ข้อมูลห้อง</h3>
+            <div class="info-row"><span class="info-icon">▣</span><div><strong>เครื่องกลาง</strong><small>สร้างและควบคุมห้อง ไม่ใช่ผู้เล่น</small></div></div>
+            <div class="info-row"><span class="info-icon">♟</span><div><strong>ผู้เล่น</strong><small>เข้าร่วมได้ทั้งหมด 5 คน</small></div></div>
+            <div class="info-row"><span class="info-icon">🎭</span><div><strong>การสุ่มบทบาท</strong><small>สุ่มให้ผู้เล่นทุกคน รวมถึงนักนิติ</small></div></div>
+            <div class="room-code-box" aria-live="polite">
+              <div class="room-code-heading"><span>ROOM CODE</span><span class="room-code-tag">รหัสห้อง</span></div>
+              <strong id="roomCodeDisplay" class="room-code-value">------</strong>
+              <div class="room-code-footer">
+                <small id="roomCodeStatus">ยังไม่ได้สร้างห้อง</small>
+                <button id="copyRoomCodeButton" class="copy-code-button" type="button" disabled>คัดลอกรหัส</button>
+              </div>
+              <a class="join-room-inline" href="join-room.html">มีรหัสแล้ว? เข้าร่วมห้อง <span>→</span></a>
+            </div>
+          </section>
+          <a class="back-home" href="../index.html">กลับสู่หน้าเว็บไซต์หลัก <span>↗</span></a>
+        </aside>
+      </div>
+    </main>
+    <footer><span>© 2026 MY GAME WORLD</span><span>C.S. FILES · CASE ROOM</span></footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script>
+  <script src="cs-supabase.js"></script>
+  <script src="create-room.js"></script>
+</body>
+</html>

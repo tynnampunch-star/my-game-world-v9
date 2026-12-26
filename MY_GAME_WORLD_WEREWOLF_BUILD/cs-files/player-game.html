@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <title>บทบาทส่วนตัว | C.S. Files</title>
+  <link rel="stylesheet" href="player-game.css">
+</head>
+<body>
+  <main class="player-shell">
+    <header class="player-topbar">
+      <a class="brand" href="../index.html"><span class="brand-mark">C.S.</span><span class="brand-name">FILES</span></a>
+      <span class="private-pill"><i></i> PRIVATE PLAYER VIEW</span>
+    </header>
+    <section class="player-intro">
+      <div class="eyebrow">CASE IN PROGRESS</div>
+      <h1>บทบาทของคุณ</h1>
+      <p id="roomLabel">กำลังตรวจสอบข้อมูลห้อง…</p>
+    </section>
+    <section class="role-stage">
+      <div class="role-seal">C.S.<br>FILES</div>
+      <div id="loadingState" class="state-message">กำลังดึงข้อมูลบทบาทส่วนตัวจากระบบ…</div>
+      <div id="errorState" class="state-message error-state" hidden></div>
+      <div id="lockedState" class="locked-role" hidden>
+        <div class="locked-card-icon">▣</div>
+        <span class="step-label">YOUR SECRET ROLE</span>
+        <h2>การ์ดบทบาทของคุณถูกล็อกไว้</h2>
+        <p>ตรวจสอบให้แน่ใจว่าไม่มีผู้เล่นคนอื่นมองหน้าจอ แล้วกดปุ่มเพื่อเปิดดูบทบาทส่วนตัว</p>
+        <button id="revealRoleButton" class="reveal-button" type="button">เปิดดูบทบาทของฉัน</button>
+      </div>
+      <div id="revealedState" class="revealed-role" hidden aria-live="polite">
+        <span class="step-label">YOUR ROLE</span>
+        <div id="roleSymbol" class="role-symbol">♟</div>
+        <h2 id="roleName">บทบาท</h2>
+        <p id="roleDescription"></p>
+        <div id="roleNextStep" class="next-step-note"></div>
+        <button id="hideRoleButton" class="hide-button" type="button">ซ่อนบทบาทอีกครั้ง</button>
+      </div>
+    </section>
+    <section class="player-footnote">
+      <strong>ความลับของบทบาท</strong>
+      <p>บทบาทนี้แสดงจากบัญชีผู้เล่นที่เข้าร่วมอยู่เท่านั้น เครื่องกลางและผู้เล่นคนอื่นจะไม่สามารถเปิดดูบทบาทของคุณจากหน้าห้องได้</p>
+    </section>
+    <footer><span>MY GAME WORLD</span><span>C.S. FILES · ROLE ASSIGNMENT</span></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script>
+  <script src="cs-supabase.js"></script>
+  <script src="player-game.js"></script>
+</body>
+</html>

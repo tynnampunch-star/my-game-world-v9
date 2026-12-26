@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="MY GAME WORLD — โลกของเกม รวมเกมหลากหลายประเภท เล่นคนเดียวหรือชวนเพื่อนมาแข่งขันก็ได้">
+  <title>MY GAME WORLD</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="mobile-scrim" id="mobileScrim"></div>
+    <aside class="sidebar" id="sidebar" aria-label="เมนูหลัก">
+      <div class="brand-area">
+        <div class="brand-logo-frame">
+          <img src="assets/logo.png" alt="ว๊ายย อีนี่โป๊ะ !!" class="brand-logo" onerror="this.hidden=true; this.nextElementSibling.hidden=false">
+          <div class="brand-fallback" hidden>MY GAME<br><span>WORLD</span></div>
+        </div>
+        <div class="brand-caption">MY GAME WORLD</div>
+      </div>
+
+      <div class="nav-label">เมนูหลัก</div>
+      <nav class="main-nav">
+        <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span><span>หน้าหลัก</span></button>
+        <button class="nav-link" data-page="categories"><span class="nav-icon">▦</span><span>หมวดหมู่เกม</span></button>
+        <button class="nav-link" data-page="games"><span class="nav-icon">🎮</span><span>เกมทั้งหมด</span></button>
+        <button class="nav-link" data-page="rooms"><span class="nav-icon">♟</span><span>ห้องเกม</span></button>
+        <button class="nav-link" data-page="guide"><span class="nav-icon">ⓘ</span><span>วิธีเล่น</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-status"><span class="status-dot"></span><span>พร้อมออกผจญภัย</span></div>
+        <div class="sidebar-version">MY GAME WORLD <span>•</span> BETA</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="mobile-topbar">
+        <button class="icon-button" id="menuToggle" aria-label="เปิดเมนู">☰</button>
+        <span class="mobile-brand">MY GAME WORLD</span>
+        <span class="topbar-mark">✦</span>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page-section active" id="page-home">
+          <section class="hero-banner">
+            <div class="hero-glow hero-glow-one"></div>
+            <div class="hero-glow hero-glow-two"></div>
+            <div class="hero-content">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> MY GAME WORLD PRESENTS</div>
+            <h1>ว๊ายยยย !!<br><span>วันนี้ใครจะโป๊ะ ?</span></h1>
+            <p>
+                เกมมีไว้เล่น เพื่อนมีไว้ปั่น 🤣<br class="desktop-break">
+                รวมเกมสุดป่วน ชวนเพื่อนมาเล่น มาแกล้ง มาจับโป๊ะ แล้วมาดูกันว่าใครจะรอด!
+            </p>
+            <button class="primary-button" data-go="games">
+                ไปปั่นกันเลย !! <span>→</span>
+            </button>
+            </div>
+            <div class="hero-side-art" aria-hidden="true">
+            <img
+        src="assets/boardgame-friends-art.png"
+        alt=""
+        class="hero-boardgame-image"
+    >
+          </div>
+</section> <!-- ปิด hero-banner -->
+          <section class="content-block" id="home-categories">
+            <div class="section-heading">
+              <div><div class="section-kicker">FIND YOUR STYLE</div><h2>หมวดหมู่เกม</h2></div>
+              <button class="text-link" data-go="categories">ดูหมวดหมู่ทั้งหมด <span>→</span></button>
+            </div>
+            <div class="category-grid">
+              <button class="category-card category-board" data-category="board">
+                <span class="category-art">🎲</span><span class="category-name">เกมกระดาน</span><span class="category-en">Board Games</span><span class="category-arrow">↗</span>
+              </button>
+              <button class="category-card category-cardgame" data-category="card">
+                <span class="category-art">🃏</span><span class="category-name">เกมการ์ด</span><span class="category-en">Card Games</span><span class="category-arrow">↗</span>
+              </button>
+              <button class="category-card category-puzzle" data-category="puzzle">
+                <span class="category-art">🧩</span><span class="category-name">เกมปริศนา</span><span class="category-en">Puzzle Games</span><span class="category-arrow">↗</span>
+              </button>
+              <button class="category-card category-strategy" data-category="strategy">
+                <span class="category-art">⚔️</span><span class="category-name">เกมวางแผน</span><span class="category-en">Strategy Games</span><span class="category-arrow">↗</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="content-block games-block">
+            <div class="section-heading games-heading">
+              <div><div class="section-kicker">READY TO PLAY</div><h2><span class="heading-game-icon">🎮</span> เกมทั้งหมด</h2></div>
+              <span class="result-count">มี 2 เกม</span>
+            </div>
+            <div class="filter-row" role="group" aria-label="กรองหมวดหมู่เกม">
+              <button class="filter-chip active" data-filter="all">ทั้งหมด</button>
+              <button class="filter-chip" data-filter="board">🎲 กระดาน</button>
+              <button class="filter-chip" data-filter="card">🃏 การ์ด</button>
+              <button class="filter-chip" data-filter="puzzle">🧩 ปริศนา</button>
+              <button class="filter-chip" data-filter="strategy">⚔️ วางแผน</button>
+            </div>
+            <div class="game-grid" id="homeGameGrid">
+              <article class="game-card" data-game-category="board">
+                <div class="game-cover werewolf-cover">
+                <img src="assets/werewolf-cover.png" alt="Werewolf Game Cover">
+               <span class="cover-tag">MULTIPLAYER</span>
+                </div>
+                <div class="game-card-body">
+                  <div class="game-meta"><span class="game-type">เกมปาร์ตี้ / สวมบทบาท</span><span class="game-players">5–12 คน</span></div>
+                  <h3>อีนี่หมาป้ะ ?</h3>
+                  <p>จับโกหก จับโป๊ะ ใครเป็นหมาป่าก็ระวังตัวไว้ให้ดี! 🤣</p>
+                  <button class="outline-button" data-go="rooms">เข้าห้องไปปั่นกัน !! <span>→</span></button>
+                </div>
+              </article>
+              <article class="game-card cs-files-game-card" data-game-category="board" data-game-name="cs-files">
+                <div class="game-cover cs-files-cover" aria-label="C.S. Files — เกมสืบสวนคดีปริศนา">
+                  <span class="cs-cover-topline">CASE FILE · INVESTIGATION</span>
+                  <span class="cs-cover-emblem">C.S.</span>
+                  <span class="cs-cover-title">FILES</span>
+                  <span class="cover-tag">PARTY GAME</span>
+                </div>
+                <div class="game-card-body">
+                  <div class="game-meta"><span class="game-type">เกมปาร์ตี้ / สืบสวนคดี</span><span class="game-players">1 นักนิติ + 4 ผู้เล่น</span></div>
+                  <h3>C.S. Files</h3>
+                  <p>ร่วมกันสืบคดี ใช้คำใบ้และหลักฐานตามหาคำตอบของฆาตกร</p>
+                  <div class="cs-card-actions">
+                    <a class="outline-button cs-card-link" href="cs-files/create-room.html">สร้างห้อง <span>→</span></a>
+                    <a class="outline-button cs-card-link cs-join-card-link" href="cs-files/join-room.html">เข้าร่วมห้อง <span>↗</span></a>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="empty-state" id="homeEmpty" hidden><span>🎮</span><strong>ยังไม่มีเกมในหมวดหมู่นี้</strong><small>เกมใหม่จะปรากฏที่นี่เมื่อเพิ่มเข้าระบบ</small></div>
+          </section>
+        </section>
+
+        <section class="page-section" id="page-categories">
+          <div class="page-title-row"><div><div class="section-kicker">BROWSE BY CATEGORY</div><h1>หมวดหมู่เกม</h1><p>เลือกประเภทเกมที่คุณชื่นชอบ</p></div></div>
+          <div class="category-grid category-grid-large">
+            <button class="category-card category-board" data-category="board"><span class="category-art">🎲</span><span class="category-name">เกมกระดาน</span><span class="category-en">Board Games</span><span class="category-arrow">↗</span></button>
+            <button class="category-card category-cardgame" data-category="card"><span class="category-art">🃏</span><span class="category-name">เกมการ์ด</span><span class="category-en">Card Games</span><span class="category-arrow">↗</span></button>
+            <button class="category-card category-puzzle" data-category="puzzle"><span class="category-art">🧩</span><span class="category-name">เกมปริศนา</span><span class="category-en">Puzzle Games</span><span class="category-arrow">↗</span></button>
+            <button class="category-card category-strategy" data-category="strategy"><span class="category-art">⚔️</span><span class="category-name">เกมวางแผน</span><span class="category-en">Strategy Games</span><span class="category-arrow">↗</span></button>
+          </div>
+        </section>
+
+        <section class="page-section" id="page-games">
+          <div class="page-title-row"><div><div class="section-kicker">GAME LIBRARY</div><h1>เกมทั้งหมด</h1><p>เลือกเกมที่อยากเล่น แล้วชวนเพื่อนมาสนุกด้วยกัน</p></div><div class="search-box"><span>⌕</span><input id="gameSearch" type="search" placeholder="ค้นหาเกม..." aria-label="ค้นหาเกม"></div></div>
+          <div class="filter-row page-filters">
+            <button class="filter-chip active" data-filter="all">ทั้งหมด</button><button class="filter-chip" data-filter="board">🎲 กระดาน</button><button class="filter-chip" data-filter="card">🃏 การ์ด</button><button class="filter-chip" data-filter="puzzle">🧩 ปริศนา</button><button class="filter-chip" data-filter="strategy">⚔️ วางแผน</button>
+          </div>
+          <div class="game-grid" id="allGameGrid">
+            <article class="game-card" data-game-category="board" data-game-name="werewolf">
+              <div class="game-cover werewolf-cover">
+              <img src="assets/werewolf-cover.png" alt="Werewolf Game Cover">
+              <span class="cover-tag">MULTIPLAYER</span>
+              </div>
+              <div class="game-card-body"><div class="game-meta"><span class="game-type">เกมปาร์ตี้ / สวมบทบาท</span><span class="game-players">5–12 คน</span></div><h3>อีนี่หมาป้ะ ?</h3><p>จับโกหก จับโป๊ะ ใครเป็นหมาป่าก็ระวังตัวไว้ให้ดี! 🤣</p><button class="outline-button" data-go="rooms">เข้าห้องไปปั่นกัน <span>→</span></button></div>
+            </article>
+            <article class="game-card cs-files-game-card" data-game-category="board" data-game-name="cs-files">
+              <div class="game-cover cs-files-cover" aria-label="C.S. Files — เกมสืบสวนคดีปริศนา">
+                <span class="cs-cover-topline">CASE FILE · INVESTIGATION</span>
+                <span class="cs-cover-emblem">C.S.</span>
+                <span class="cs-cover-title">FILES</span>
+                <span class="cover-tag">PARTY GAME</span>
+              </div>
+              <div class="game-card-body">
+                <div class="game-meta"><span class="game-type">เกมปาร์ตี้ / สืบสวนคดี</span><span class="game-players">1 นักนิติ + 4 ผู้เล่น</span></div>
+                <h3>C.S. Files</h3>
+                <p>ร่วมกันสืบคดี ใช้คำใบ้และหลักฐานตามหาคำตอบของฆาตกร</p>
+                <div class="cs-card-actions">
+                    <a class="outline-button cs-card-link" href="cs-files/create-room.html">สร้างห้อง <span>→</span></a>
+                    <a class="outline-button cs-card-link cs-join-card-link" href="cs-files/join-room.html">เข้าร่วมห้อง <span>↗</span></a>
+                  </div>
+              </div>
+            </article>
+          </div>
+          <div class="empty-state" id="allEmpty" hidden><span>🔎</span><strong>ไม่พบเกมที่ค้นหา</strong><small>ลองเปลี่ยนคำค้นหาหรือเลือกหมวดหมู่อื่น</small></div>
+        </section>
+
+        <section class="page-section" id="page-rooms">
+          <div class="page-title-row"><div><div class="section-kicker">PLAY WITH FRIENDS</div><h1>ห้องเกม</h1><p>สร้างห้องใหม่หรือเข้าร่วมห้องของเพื่อน</p></div><span class="preview-pill">ระบบห้องออนไลน์</span></div>
+          <div class="cs-room-shortcuts">
+            <a class="cs-room-shortcut" href="cs-files/create-room.html">
+              <span class="cs-room-shortcut-mark">C.S.</span>
+              <span class="cs-room-shortcut-copy"><strong>สร้างห้อง C.S. Files</strong><small>เครื่องกลางสร้างห้องและรหัสห้องใหม่</small></span>
+              <span class="cs-room-shortcut-arrow">→</span>
+            </a>
+            <a class="cs-room-shortcut cs-room-join-shortcut" href="cs-files/join-room.html">
+              <span class="cs-room-shortcut-mark">↗</span>
+              <span class="cs-room-shortcut-copy"><strong>เข้าร่วมห้อง C.S. Files</strong><small>กรอกรหัสห้องเพื่อเข้าที่นั่งผู้เล่น</small></span>
+              <span class="cs-room-shortcut-arrow">→</span>
+            </a>
+          </div>
+          <div class="room-layout">
+            <article class="room-panel room-create"><div class="room-icon">✦</div><div class="section-kicker">START A NEW GAME</div><h2>สร้างห้องเกม</h2><p>เป็นเจ้าบ้านและชวนเพื่อนเข้ามาร่วมเล่นด้วยกัน</p>
+              <label for="createGame">เลือกเกม</label><select id="createGame"><option value="werewolf">Werewolf</option></select>
+              <label for="playerCount">จำนวนผู้เล่น</label><select id="playerCount"><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select>
+              <div class="ww-role-config">
+                <div class="ww-role-config-title">ตั้งค่าบทบาทเริ่มต้น</div>
+                <label for="createWolfCount">หมาป่า</label><input id="createWolfCount" type="number" min="1" max="12" value="1">
+                <label for="createSeerCount">ผู้หยั่งรู้สับสน</label><input id="createSeerCount" type="number" min="0" max="12" value="1">
+                <label for="createBodyguardCount">บอดี้การ์ด</label><input id="createBodyguardCount" type="number" min="0" max="12" value="1">
+                <p id="createVillagerCount">ชาวบ้าน 2 คน</p>
+              </div>
+              <button class="primary-button full-button" id="createRoomBtn">สร้างห้อง <span>→</span></button>
+            </article>
+            <article class="room-panel room-join"><div class="room-icon join-icon">⌁</div><div class="section-kicker">JOIN YOUR FRIENDS</div><h2>เข้าร่วมห้อง</h2><p>กรอกรหัสห้อง 6 ตัว เพื่อเข้าไปหาเพื่อนของคุณ</p>
+              <label for="roomCode">รหัสห้อง</label><input id="roomCode" class="room-code-input" type="text" maxlength="6" placeholder="เช่น A1B2C3" autocomplete="off">
+              <label for="joinName">ชื่อผู้เล่น</label><input id="joinName" type="text" maxlength="18" placeholder="กรอกชื่อที่ใช้ในเกม">
+              <button class="secondary-button full-button" id="joinRoomBtn">เข้าร่วมห้อง <span>→</span></button>
+              <div class="room-help">ขอรหัสห้องจากเพื่อนที่เป็นเจ้าของห้อง</div>
+            </article>
+          </div>
+
+<section class="host-lobby" id="hostLobby" hidden>
+
+  <div class="host-lobby-header">
+    <div>
+      <span class="section-kicker">HOST CONTROL ROOM</span>
+      <h2>ห้องของคุณพร้อมแล้ว! 🎮</h2>
+      <p>รอเพื่อนเข้ามาร่วมป่วนกันได้เลย</p>
+    </div>
+    <span class="preview-pill" id="hostLobbyStatus">
+      กำลังรอผู้เล่น
+    </span>
+  </div>
+
+  <div class="host-room-code">
+    <span>รหัสห้องสำหรับผู้เล่น</span>
+    <strong id="hostRoomCode">------</strong>
+    <button id="copyRoomCodeBtn" type="button">
+      คัดลอกรหัส
+    </button>
+  </div>
+
+  <div class="host-player-summary">
+    <span>ผู้เล่นที่เข้าร่วม</span>
+    <strong>
+      <span id="hostPlayerCount">0</span> /
+      <span id="hostMaxPlayers">0</span> คน
+    </strong>
+  </div>
+
+  <div class="host-player-list" id="hostPlayerList">
+    <div class="empty-state">
+      <span>👥</span>
+      <strong>ยังไม่มีผู้เล่นเข้าร่วม</strong>
+      <small>ส่งรหัสห้องให้เพื่อนเพื่อเข้ามาเล่น</small>
+    </div>
+  </div>
+
+  <button
+    class="primary-button full-button"
+    id="startGameBtn"
+    type="button"
+    disabled
+  >
+    รอผู้เล่นให้ครบก่อนเริ่มเกม
+  </button>
+
+  <section class="werewolf-host-scene" id="werewolfHostScene" hidden aria-label="เครื่องกลางและผู้ดำเนินเกม Werewolf">
+    <div class="werewolf-scene-topline">
+      <div class="werewolf-master-brand">
+        <span class="werewolf-master-orb" aria-hidden="true">✦</span>
+        <div><small>MY GAME WORLD · GAME MASTER</small><strong id="werewolfScenePhase">กลางคืน · รอบที่ 1</strong></div>
+      </div>
+      <div class="werewolf-master-clockbox">
+        <span>เวลาของช่วงนี้</span>
+        <strong id="werewolfMasterClock">--:--</strong>
+      </div>
+    </div>
+
+    <div class="werewolf-table-stage" id="werewolfTableStage">
+      <img class="werewolf-scene-background" id="werewolfSceneBackground" src="assets/werewolf-night.webp" alt="ห้องประชุม Werewolf กลางคืน">
+      <div class="werewolf-avatar-layer" id="werewolfAvatarLayer" aria-live="polite"></div>
+      <img class="werewolf-table-overlay" id="werewolfTableOverlay" src="assets/werewolf-table-overlay.webp" alt="โต๊ะประชุมวงกลม" draggable="false">
+      <div class="werewolf-avatar-name-layer" id="werewolfAvatarNameLayer" aria-hidden="true"></div>
+      <div class="werewolf-master-cinematic" id="werewolfMasterCinematic" hidden aria-live="assertive" aria-atomic="true">
+        <div class="master-cinematic-card">
+          <span class="master-cinematic-kicker">ประกาศจากเครื่องกลาง</span>
+          <div class="master-cinematic-icon" id="werewolfMasterCinematicIcon">✦</div>
+          <strong id="werewolfMasterCinematicTitle">ราตรีมาเยือน</strong>
+          <p id="werewolfMasterCinematicMessage">เครื่องกลางกำลังดำเนินเกม</p>
+          <small id="werewolfMasterCinematicDetail"></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="werewolf-master-dock" aria-live="polite">
+      <section class="werewolf-master-panel master-progress-panel">
+        <div class="master-panel-kicker">GAME FLOW</div>
+        <strong class="master-panel-title" id="werewolfMasterProgressTitle">ความคืบหน้าของเกม</strong>
+        <div class="master-progress-track"><span id="werewolfMasterProgressFill"></span></div>
+        <div class="master-progress-meta"><strong id="werewolfMasterProgressValue">กำลังโหลด</strong><span id="werewolfMasterProgressDetail">รอสถานะจากผู้เล่น</span></div>
+        <div class="master-flow-steps" id="werewolfMasterFlowSteps">
+          <span data-flow="night">ราตรี</span><i></i><span data-flow="day">รุ่งเช้า</span><i></i><span data-flow="vote">ลงคะแนน</span><i></i><span data-flow="end">สรุปผล</span>
+        </div>
+      </section>
+
+      <section class="werewolf-master-panel master-narrator-panel">
+        <div class="master-panel-kicker"><span class="master-live-dot"></span> ผู้ดำเนินเกมอัตโนมัติ</div>
+        <strong class="master-narrator-title" id="werewolfMasterAnnouncementTitle">ยินดีต้อนรับสู่หมู่บ้าน</strong>
+        <p id="werewolfMasterAnnouncement">เครื่องกลางจะประกาศช่วงเกมและเล่าเหตุการณ์สำคัญให้ทุกคนทราบ</p>
+        <div class="master-event-feed" id="werewolfMasterEventFeed"></div>
+      </section>
+
+      <section class="werewolf-master-panel master-stats-panel">
+        <div class="master-panel-kicker">VILLAGE STATUS</div>
+        <div class="master-stat-grid">
+          <div><strong id="werewolfMasterAlive">0</strong><span>ยังมีชีวิต</span></div>
+          <div><strong id="werewolfMasterDead">0</strong><span>เสียชีวิต</span></div>
+          <div><strong id="werewolfMasterTotal">0</strong><span>ผู้เล่นทั้งหมด</span></div>
+        </div>
+        <div class="master-public-note" id="werewolfMasterPublicNote">เครื่องกลางไม่เปิดเผยบทบาทหรือคำสั่งลับ</div>
+      </section>
+    </div>
+    <p class="werewolf-scene-caption">เครื่องกลางจะทำหน้าที่เป็นผู้ดำเนินเกมและแสดงเฉพาะข้อมูลสาธารณะ</p>
+  </section>
+
+</section>
+
+<button
+  class="danger-button full-button"
+  id="closeRoomBtn"
+  type="button"
+>
+  ปิดห้องและลบข้อมูล
+</button>
+
+
+<section class="player-lobby" id="playerLobby" hidden>
+
+  <div class="host-lobby-header">
+    <div>
+      <span class="section-kicker">PLAYER LOBBY</span>
+      <h2>เข้าห้องสำเร็จแล้ว! 🎮</h2>
+      <p>เข้าที่นั่งให้เรียบร้อย แล้วรอ Host เริ่มเกม</p>
+    </div>
+    <span class="preview-pill">กำลังรอเริ่มเกม</span>
+  </div>
+
+  <div class="host-room-code">
+    <span>รหัสห้องของคุณ</span>
+    <strong id="playerRoomCode">------</strong>
+  </div>
+
+  <div class="host-player-summary">
+    <span>ชื่อผู้เล่นของคุณ</span>
+    <strong id="playerLobbyNickname">-</strong>
+  </div>
+
+  <div class="host-player-list">
+    <div class="empty-state">
+      <span>🐺</span>
+      <strong>เตรียมตัวให้พร้อม!</strong>
+      <small>เกมจะเริ่มอัตโนมัติเมื่อผู้เล่นครบตามจำนวนที่กำหนด</small>
+    </div>
+  </div>
+
+</section>
+
+<!-- หน้ารอเข้าสู่คืนแรก แสดงพร้อมกันทุกเครื่องเมื่อทุกคนรับทราบบทบาท -->
+<section class="werewolf-night-intro" id="werewolfNightIntro" hidden aria-live="polite">
+  <div class="night-intro-content">
+    <span class="section-kicker">WEREWOLF · NIGHT PHASE</span>
+    <div class="night-intro-moon" aria-hidden="true">🌙</div>
+    <h2 id="nightIntroTitle">ราตรีมาเยือนแล้ว</h2>
+    <p id="nightIntroStatus">ทุกคนรับทราบบทบาทเรียบร้อย</p>
+    <div class="night-intro-round" id="nightIntroRound">คืนที่ 1</div>
+    <p class="night-intro-hint">โปรดรอระบบเตรียมขั้นตอนกลางคืน</p>
+  </div>
+</section>
+
+
+<!-- หน้าการ์ดบทบาทลับ -->
+<section class="role-reveal" id="roleReveal" hidden>
+
+  <div class="section-kicker">YOUR SECRET ROLE</div>
+
+  <h2>เกมเริ่มแล้ว! 🐺</h2>
+  <p>ลากการ์ดขึ้นเพื่อเปิดเผยบทบาทของคุณ</p>
+
+  <div class="role-card-stage" id="roleCardStage">
+
+    <img
+      id="myRoleImage"
+      class="role-card-art"
+      alt="การ์ดบทบาทของคุณ"
+      draggable="false"
+    >
+
+    <div class="role-card-cover" id="roleCardCover">
+
+      <img
+        src="assets/werewolf-card-back.png"
+        alt="คุณคือใคร"
+        draggable="false"
+      >
+
+      <div class="role-card-drag-hint">
+        <span>↑</span>
+        ลากการ์ดขึ้นเพื่อเปิด
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="role-private-note">
+    🔒 บทบาทนี้แสดงเฉพาะบนมือถือของคุณ
+  </div>
+
+  <div class="role-game-status" id="roleGameStatus">
+    กำลังเตรียมเริ่มเกม
+  </div>
+  <button
+    class="primary-button full-button"
+    id="roleReadyBtn"
+    type="button"
+    hidden
+>
+    รับทราบ — พร้อมเล่น
+</button>
+</section>
+
+
+
+
+  <div class="connection-note">
+    <span>ⓘ</span>
+    <div>
+      <strong>คุณอยู่ในห้องแล้ว</strong>
+      <p>กรุณาอย่าปิดหน้านี้ ระบบจะเริ่มเกมอัตโนมัติเมื่อผู้เล่นครบ</p>
+    </div>
+  </div>
+
+</section>
+
+
+          <div class="connection-note"><span>ⓘ</span><div><strong>พร้อมเล่น Werewolf ออนไลน์</strong><p>สร้างห้อง ส่งรหัสให้เพื่อน และรอผู้เล่นให้ครบ ระบบจะเริ่มเกมให้อัตโนมัติ</p></div></div>
+        </section>
+
+        <section class="page-section" id="page-guide">
+          <div class="page-title-row"><div><div class="section-kicker">HOW TO PLAY</div><h1>วิธีเล่น</h1><p>เริ่มต้นเล่นเกมกับเพื่อนใน MY GAME WORLD</p></div></div>
+          <article class="guide-feature"><div class="guide-symbol">🐺</div><div><span class="section-kicker">FIRST GAME</span><h2>WEREWOLF</h2><p>เกมสวมบทบาทและจับโกหกที่ผู้เล่นต้องร่วมกันค้นหาหมาป่าที่แฝงตัวอยู่ในหมู่บ้าน</p><div class="guide-tags"><span>5–12 ผู้เล่น</span><span>เล่นเป็นรอบ</span><span>ใช้การพูดคุยและโหวต</span></div></div></article>
+          <div class="steps-grid">
+            <div class="step-card"><span class="step-number">01</span><span class="step-icon">🚪</span><h3>เข้าห้องเกม</h3><p>สร้างห้องใหม่หรือกรอกรหัส 6 ตัวเพื่อเข้าร่วมห้องของเพื่อน</p></div>
+            <div class="step-card"><span class="step-number">02</span><span class="step-icon">🎭</span><h3>รับบทบาท</h3><p>เมื่อเริ่มเกม ระบบจะสุ่มบทบาทลับให้ผู้เล่นแต่ละคน</p></div>
+            <div class="step-card"><span class="step-number">03</span><span class="step-icon">🌙</span><h3>ช่วงกลางคืน</h3><p>ผู้เล่นทำหน้าที่ตามบทบาทของตัวเองโดยไม่เปิดเผยให้คนอื่นรู้</p></div>
+            <div class="step-card"><span class="step-number">04</span><span class="step-icon">☀️</span><h3>พูดคุยและโหวต</h3><p>ทุกคนช่วยกันวิเคราะห์ แลกเปลี่ยนความคิดเห็น และลงคะแนน</p></div>
+          </div>
+        </section>
+
+        <footer class="site-footer"><span>© 2026 MY GAME WORLD</span><span>PLAY TOGETHER. HAVE FUN.</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

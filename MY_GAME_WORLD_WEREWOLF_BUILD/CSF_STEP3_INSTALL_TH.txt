@@ -1,0 +1,49 @@
+MY GAME WORLD · C.S. FILES
+ขั้นที่ 3 — ระบบห้องออนไลน์และ Lobby แบบเรียลไทม์
+
+ไฟล์สำคัญ
+- CSF_01_ONLINE_ROOM_LOBBY.sql
+  SQL migration สำหรับสร้างตาราง, RLS, RPC และเปิด Realtime ของ C.S. Files
+  *** ต้องเก็บไฟล์นี้ไว้ ใช้เป็น SQL หลักของระบบห้อง C.S. Files ***
+- cs-files/cs-supabase.js
+  Supabase client ของ C.S. Files ใช้ auth storage แยกจาก Werewolf
+- cs-files/create-room.js / create-room.html
+  เครื่องกลางสร้างห้อง, แสดงรหัส, ดูผู้เล่น, เพิ่มบอท และยืนยันผู้เล่นครบ
+- cs-files/join-room.js / join-room.html
+  ผู้เล่นกรอกรหัส 6 หลักและชื่อ เพื่อเข้าห้องจากอีกอุปกรณ์
+
+สิ่งที่ต้องทำใน Supabase ก่อนใช้งานออนไลน์จริง
+1. เปิด Supabase Dashboard ของโปรเจกต์ที่เชื่อมกับ MY GAME WORLD
+2. เข้า SQL Editor
+3. เปิดไฟล์ CSF_01_ONLINE_ROOM_LOBBY.sql แล้วรันทั้งไฟล์ 1 ครั้ง
+4. เข้า Authentication > Sign In / Providers แล้วเปิด Anonymous Sign-ins
+   โปรเจกต์ Werewolf เดิมเรียก signInAnonymously() อยู่แล้ว แต่ให้ตรวจสอบว่าตัวเลือกนี้ยังเปิดอยู่
+5. ตรวจว่า Realtime เปิดใช้งานอยู่สำหรับโปรเจกต์ (SQL จะเพิ่มตาราง C.S. Files เข้า publication ให้อัตโนมัติ)
+
+วิธีทดสอบ
+1. เปิดเว็บไซต์ผ่าน HTTPS หรือ VS Code Live Server (ห้ามเปิดด้วย file://)
+2. เครื่องกลางเปิด cs-files/create-room.html แล้วกดสร้างห้อง
+3. ส่งรหัส 6 หลักให้ผู้เล่น
+4. ผู้เล่นเปิด cs-files/join-room.html จากมือถือ/คอมของตัวเอง กรอกรหัสและชื่อ
+5. เครื่องกลางและผู้เล่นจะเห็นที่นั่งเปลี่ยนตามข้อมูลบน Supabase
+6. เครื่องกลางกดเพิ่มบอทได้เพื่อเติมที่นั่งว่าง
+7. เมื่อครบ 5 คน ปุ่มยืนยันผู้เล่นครบจะเปิดใช้งานและเปลี่ยนสถานะห้องเป็น ready
+
+กติกา/ความปลอดภัย
+- เครื่องกลางเป็น host เท่านั้น ไม่นับเป็นผู้เล่น
+- ผู้เล่นจริงและบอทใช้ที่นั่ง 1–5 เท่านั้น
+- เพิ่มบอทได้จากเครื่องกลางที่สร้างห้อง
+- การเขียนข้อมูลทั้งหมดผ่าน SECURITY DEFINER RPC; ไม่เปิด INSERT/UPDATE/DELETE ตรงจาก browser
+- RLS อนุญาตให้อ่านข้อมูล Lobby เฉพาะ Host และสมาชิกของห้องเท่านั้น
+- C.S. Files ใช้ตาราง cs_files_rooms / cs_files_players และ storage key แยกจาก Werewolf
+- ไม่แก้ตารางหรือ RPC ของ Werewolf
+
+ขอบเขตของขั้นนี้
+- ปุ่มยืนยันผู้เล่นครบจะเปลี่ยนสถานะเป็น ready เพื่อเตรียมเชื่อมกับขั้นตอนสุ่มบทบาทในขั้นถัดไป
+- บอทในขั้นนี้เป็นบอทเติมที่นั่ง ยังไม่ได้จำลองการตัดสินใจหรือเล่นเกมแทนผู้เล่น
+- ห้องออนไลน์จะทำงานได้หลังรัน SQL ใน Supabase และเปิด Anonymous Sign-ins แล้วเท่านั้น
+
+หมายเหตุ
+ไฟล์ supabase-config.js เดิมมี project URL และ Publishable Key ที่ใช้อยู่แล้ว
+C.S. Files สร้าง client แยกโดยใช้ URL/Publishable Key ชุดเดียวกัน แต่ใช้ session storage key คนละชื่อ
+ห้ามนำ service_role key ไปใส่ใน JavaScript ฝั่งเว็บ

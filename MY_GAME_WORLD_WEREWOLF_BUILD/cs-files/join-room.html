@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <title>เข้าร่วมห้อง C.S. Files | MY GAME WORLD</title>
+  <link rel="stylesheet" href="create-room.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="../index.html" aria-label="กลับ MY GAME WORLD">
+        <span class="brand-mark">C.S.</span><span class="brand-name">FILES</span>
+        <span class="brand-divider"></span><span class="brand-platform">MY GAME WORLD</span>
+      </a>
+      <a class="back-link" href="create-room.html">← กลับหน้าสร้างห้อง</a>
+    </header>
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span></span> JOIN A CASE ROOM</div>
+        <h1>เข้าร่วมห้อง <em>C.S. FILES</em></h1>
+        <p>กรอกรหัสห้องและชื่อผู้เล่น เพื่อเข้าร่วมที่นั่งในคดี</p>
+      </section>
+      <div class="join-layout">
+        <section class="panel join-panel">
+          <div class="panel-heading">
+            <div><span class="step-label">STEP 01</span><h2>ข้อมูลเข้าร่วมห้อง</h2><p>ผู้เล่น 1 คนใช้ 1 ที่นั่ง · ห้องรองรับทั้งหมด 5 คน</p></div>
+            <div class="heading-icon" aria-hidden="true">↗</div>
+          </div>
+          <form id="joinRoomForm" novalidate>
+            <label class="field-label" for="joinRoomCode">รหัสห้อง 6 หลัก</label>
+            <input class="text-field join-code-input" id="joinRoomCode" name="roomCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="กรอกรหัสห้อง เช่น 482615" required>
+            <div class="field-hint">กรอกรหัสที่ได้รับจากเครื่องกลาง</div>
+            <label class="field-label" for="joinPlayerName">ชื่อผู้เล่น</label>
+            <input class="text-field" id="joinPlayerName" name="playerName" maxlength="18" autocomplete="nickname" placeholder="กรอกชื่อที่ต้องการใช้ในเกม" required>
+            <div class="field-hint">ชื่อผู้เล่นยาว 1–18 ตัวอักษร</div>
+            <button id="joinRoomButton" class="primary-button" type="submit">เข้าร่วมห้อง <span>→</span></button>
+            <p id="joinMessage" class="form-message" role="status" aria-live="polite">เมื่อเข้าร่วมสำเร็จ ชื่อของคุณจะแสดงในที่นั่งผู้เล่น</p>
+          </form>
+          <section id="joinedPanel" class="joined-panel" hidden aria-live="polite">
+            <div class="joined-heading"><span class="joined-check">✓</span><div><strong>เข้าร่วมห้องสำเร็จ</strong><small id="joinedRoomLabel"></small></div></div>
+            <div class="joined-live-row"><span id="joinedConnectionStatus" class="connection-pill is-connecting"><i></i> กำลังเชื่อมต่อ</span><strong id="joinedCount">0 / 5 คน</strong></div>
+            <h3>ผู้เล่นในห้อง</h3>
+            <div id="joinedPlayers" class="joined-player-list"></div>
+            <p id="joinedRoomStatus" class="online-lobby-status">กำลังรอผู้เล่นเข้าร่วม</p>
+            <a class="secondary-action-button joined-back" href="../index.html">กลับหน้า MY GAME WORLD <span>→</span></a>
+          </section>
+        </section>
+        <aside class="setup-side">
+          <section class="side-card case-card">
+            <div class="case-stamp">CASE FILE</div>
+            <div class="case-logo">C.S.<br>FILES</div>
+            <div class="case-line"></div>
+            <div class="case-meta"><span>CASE ROOM</span><strong>JOIN CASE</strong></div>
+          </section>
+          <section class="side-card info-card">
+            <span class="side-kicker">ROOM INFORMATION</span>
+            <h3>ก่อนเข้าร่วม</h3>
+            <div class="info-row"><span class="info-icon">♟</span><div><strong>จำนวนที่นั่ง</strong><small>สูงสุด 5 คน ไม่รวมเครื่องกลาง</small></div></div>
+            <div class="info-row"><span class="info-icon">🎭</span><div><strong>บทบาท</strong><small>สุ่มให้ผู้เล่นทุกคนเมื่อเริ่มเกม</small></div></div>
+            <div class="join-notice"><strong>ห้องออนไลน์</strong><p>ข้อมูลผู้เล่นจะบันทึกบน Supabase และอัปเดตรายชื่อในห้องแบบเรียลไทม์เมื่อทุกอุปกรณ์เชื่อมต่ออินเทอร์เน็ต</p></div>
+          </section>
+          <a class="back-home" href="../index.html">กลับสู่หน้าเว็บไซต์หลัก <span>↗</span></a>
+        </aside>
+      </div>
+    </main>
+    <footer><span>© 2026 MY GAME WORLD</span><span>C.S. FILES · JOIN ROOM</span></footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script>
+  <script src="cs-supabase.js"></script>
+  <script src="join-room.js"></script>
+</body>
+</html>
